@@ -1,215 +1,285 @@
 import React, { useState } from 'react';
-import { 
-  FiSearch, FiUser, FiChevronDown, FiMenu, 
-  FiX, FiShoppingBag, FiTruck 
-} from 'react-icons/fi';
-import { SlBasket } from 'react-icons/sl';
+import { Link, NavLink } from 'react-router-dom';
+import { FaLocationDot, FaEnvelope, FaPhone, FaAngleDown, FaRegUser } from "react-icons/fa6";
+import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
+import { TfiLayoutGrid2 } from "react-icons/tfi";
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState(null);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [activeDropdown, setActiveDropdown] = useState(null);
+    const [mobileOpenDropdown, setMobileOpenDropdown] = useState(null);
 
-  const menuItems = [
-    { 
-        name: 'HOME', 
-        hasDropdown: true, 
-        subItems: ['Home Style 1', 'Home Style 2', 'Home Style 3'] 
-    },
-    { 
-        name: 'ABOUT', 
-        hasDropdown: true, 
-        subItems: ['Our Story', 'Our Chefs', 'Testimonials'] 
-    },
-    { 
-        name: 'MENU', 
-        hasDropdown: true, 
-        subItems: ['Breakfast', 'Lunch Menu', 'Dinner Menu', 'Drinks'] 
-    },
-    { 
-        name: 'PAGES', 
-        hasDropdown: true, 
-        subItems: ['Gallery', 'FAQ', 'Booking Table', '404 Page'] 
-    },
-    { name: 'CONTACT', hasDropdown: false },
-    { name: 'BRANCH', hasDropdown: false },
-  ];
+    const navLinks = [
+        { name: 'HOME', href: '#', dropdown: ['Home 1', 'Home 2'] },
+        { name: 'PAGES', href: '#', dropdown: ['ABOUT', 'OUR CHEF', 'MEET THE CHEF', 'RESERVATION', 'CONTACT'] },
+        { name: 'MENUS', href: '#', dropdown: ['Menu 1', 'Menu 2'] },
+        { name: 'SHOP', href: '#', dropdown: ['CART', 'CHECKOUT', 'SHOP','MY ACCOUNT'] }, 
+        { name: 'BLOG', href: '#', dropdown: ['Blog 1', 'Blog 2'] },
+    ];
 
-  return (
-    <header className="w-full font-sans sticky top-0 z-50 shadow-sm">
-      {/* TOP BAR - DARK NAVY */}
-      <div className="bg-[#0c0d21] text-white py-2.5 px-4 md:px-12 flex justify-between items-center text-[11px] font-bold tracking-widest">
-        <div className="flex items-center gap-2">
-          <FiTruck className="text-sm text-white" />
-          <span className="uppercase">Free Express Shipping Over $200!</span>
-        </div>
-        
-        <div className="hidden md:flex items-center gap-6">
-          <div className="flex items-center gap-1 cursor-pointer hover:text-orange-400 transition">
-            ENGLISH <FiChevronDown className="text-xs" />
-          </div>
-          <div className="w-[1px] h-3 bg-gray-700"></div>
-          <div className="flex items-center gap-2 cursor-pointer hover:text-orange-400 transition uppercase">
-            <FiUser className="text-sm" />
-            My Account
-          </div>
-        </div>
-      </div>
-
-      {/* MAIN NAVBAR */}
-      <nav className="bg-white py-4 px-4 md:px-12 border-b border-gray-100">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          
-          {/* LOGO */}
-          <div className="flex items-center gap-2 cursor-pointer group">
-            <div className="flex flex-col items-center">
-               <div className="relative">
-                 <div className="w-10 h-6 bg-[#f3a633] rounded-t-full border-2 border-[#0c0d21]"></div>
-                 <div className="w-12 h-1 bg-[#0c0d21] rounded-full mt-0.5"></div>
-                 <div className="absolute -top-2 left-1/2 -translate-x-1/2 flex gap-1">
-                    <div className="w-0.5 h-2 bg-[#0c0d21] rotate-[-30deg]"></div>
-                    <div className="w-0.5 h-2 bg-[#0c0d21]"></div>
-                    <div className="w-0.5 h-2 bg-[#0c0d21] rotate-[30deg]"></div>
-                 </div>
-               </div>
-               <span className="text-xl font-black tracking-tighter text-[#0c0d21] mt-[-2px]">RESTINA</span>
-            </div>
-          </div>
-
-          {/* DESKTOP MENU */}
-          <ul className="hidden lg:flex items-center gap-8">
-            {menuItems.map((item, index) => (
-              <li 
-                key={index} 
-                className="relative group"
-                onMouseEnter={() => setActiveDropdown(index)}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
-                <a href="#" className="flex items-center gap-1 text-[13px] font-bold text-[#0c0d21] hover:text-[#f3a633] transition-colors uppercase">
-                  {item.name}
-                  {item.hasDropdown && <FiChevronDown className={`transition-transform duration-300 ${activeDropdown === index ? 'rotate-180' : ''}`} />}
-                </a>
-
-                {/* DROPDOWN ANIMATION */}
-                <AnimatePresence>
-                  {item.hasDropdown && activeDropdown === index && (
-                    <motion.ul
-                      initial={{ opacity: 0, y: 15 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 15 }}
-                      className="absolute left-0 top-full mt-4 w-48 bg-white shadow-xl border-t-2 border-[#f3a633] py-4 rounded-b-md"
-                    >
-                      {item.subItems.map((sub, i) => (
-                        <li key={i}>
-                          <a href="#" className="block px-6 py-2 text-xs font-bold text-gray-700 hover:text-[#f3a633] hover:bg-gray-50 transition">
-                            {sub}
-                          </a>
-                        </li>
-                      ))}
-                    </motion.ul>
-                  )}
-                </AnimatePresence>
-              </li>
-            ))}
-          </ul>
-
-          {/* ACTION AREA */}
-          <div className="flex items-center gap-3 md:gap-4">
-            {/* Search */}
-            <button className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-[#0c0d21] hover:text-white transition-all duration-300">
-              <FiSearch className="text-lg" />
-            </button>
-
-            {/* Cart */}
-            <button className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-[#0c0d21] hover:text-white transition-all duration-300 relative">
-              <SlBasket className="text-xl" />
-              <span className="absolute -top-1 -right-1 bg-[#f3a633] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
-            </button>
-
-            {/* Order Now Button */}
-            <button className="hidden md:flex items-center gap-2 bg-[#f3a633] hover:bg-[#0c0d21] hover:text-white text-black font-bold text-xs px-6 py-3.5 rounded-md transition-all uppercase">
-              <FiShoppingBag className="text-lg" />
-              Order Now
-            </button>
-
-            {/* Mobile Toggle */}
-            <button 
-              className="lg:hidden text-2xl text-[#0c0d21] ml-2"
-              onClick={() => setIsMobileMenuOpen(true)}
-            >
-              <FiMenu />
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      {/* MOBILE MENU SIDEBAR */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <>
-            {/* Overlay */}
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 lg:hidden"
-            />
-            
-            {/* Drawer */}
-            <motion.div 
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed right-0 top-0 h-full w-[300px] bg-white z-[60] shadow-2xl lg:hidden flex flex-col"
-            >
-              <div className="p-6 border-b flex justify-between items-center">
-                 <span className="font-black text-xl text-[#0c0d21]">RESTINA</span>
-                 <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 bg-gray-100 rounded-full">
-                   <FiX className="text-xl" />
-                 </button>
-              </div>
-
-              <div className="flex-1 overflow-y-auto py-4">
-                {menuItems.map((item, idx) => (
-                  <div key={idx} className="border-b border-gray-50">
-                    <div 
-                      className="flex justify-between items-center px-6 py-4 font-bold text-[#0c0d21]"
-                      onClick={() => setActiveDropdown(activeDropdown === idx ? null : idx)}
-                    >
-                      {item.name}
-                      {item.hasDropdown && <FiChevronDown className={activeDropdown === idx ? 'rotate-180' : ''}/>}
+    return (
+        <nav className="w-full font-sans">
+            {/* TOP BAR - ORANGE */}
+            <div className="bg-[#cc5500] text-white py-2 px-4 md:px-12 flex flex-col md:flex-row justify-between items-center text-[11px] font-bold tracking-wider">
+                <div className="flex items-center gap-2">
+                    <FaLocationDot className="text-white" />
+                    <span>SILK ST, BARBICAN, LONDON EC2Y 8DS, UK</span>
+                </div>
+                <div className="flex items-center gap-6 mt-2 md:mt-0">
+                    <div className="flex items-center gap-2">
+                        <FaEnvelope />
+                        <span>INFO@WEBMAIL.COM</span>
                     </div>
-                    {item.hasDropdown && activeDropdown === idx && (
-                      <motion.div 
-                        initial={{ height: 0 }} 
-                        animate={{ height: 'auto' }} 
-                        className="bg-gray-50 overflow-hidden"
-                      >
-                        {item.subItems.map((sub, i) => (
-                          <a key={i} href="#" className="block px-10 py-3 text-sm font-semibold text-gray-600 border-b border-gray-100 last:border-0">
-                            {sub}
-                          </a>
-                        ))}
-                      </motion.div>
-                    )}
-                  </div>
-                ))}
-              </div>
+                    <div className="flex items-center gap-2">
+                        <FaPhone />
+                        <span>+990 887-456-23</span>
+                    </div>
+                </div>
+            </div>
 
-              <div className="p-6">
-                <button className="w-full flex items-center justify-center gap-2 bg-[#f3a633] text-black font-bold py-4 rounded-md">
-                  <FiShoppingBag className="text-xl" />
-                  ORDER NOW
-                </button>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </header>
-  );
+            {/* MAIN NAVBAR */}
+            <div className="bg-[#f8f8f8] border-b border-gray-200 relative">
+                <div className="max-w-7xl mx-auto px-4 h-24 flex justify-between items-center">
+                    
+                    {/* Desktop Menu - Left */}
+                    <div className="hidden lg:flex items-center gap-8">
+                        {navLinks.map((link) => (
+                            <div 
+                                key={link.name}
+                                className="relative group py-8"
+                                onMouseEnter={() => setActiveDropdown(link.name)}
+                                onMouseLeave={() => setActiveDropdown(null)}
+                            >
+                                {link.name === 'SHOP' ? (
+                                    <NavLink
+                                        to="/shop"
+                                        className={({ isActive }) => `flex items-center gap-3 text-[13px] font-bold transition-colors ${isActive ? 'text-[#cc5500]' : 'text-gray-800 hover:text-[#cc5500]'}`}
+                                    >
+                                        {link.name} <FaAngleDown className={`text-[10px] transition-transform ${activeDropdown === link.name ? 'rotate-180' : ''}`} />
+                                    </NavLink>
+                                ) : (
+                                    <button className="flex items-center gap-5 text-[13px] font-bold text-gray-800 hover:text-[#cc5500] transition-colors">
+                                        {link.name} <FaAngleDown className={`text-[10px] transition-transform ${activeDropdown === link.name ? 'rotate-180' : ''}`} />
+                                    </button>
+                                )}
+
+                                {/* Dropdown Menu */}
+                                <AnimatePresence>
+                                    {activeDropdown === link.name && (
+                                        <motion.div 
+                                            initial={{ opacity: 0, y: 15 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: 15 }}
+                                            className="absolute top-full left-0 w-48 bg-[#111111] text-white z-50 shadow-xl"
+                                        >
+                                            {/* Top Orange Triangle Decor */}
+                                            <div className="absolute -top-1 left-6 w-3 h-3 bg-[#cc5500] rotate-45"></div>
+                                            
+                                            <div className="flex flex-col py-2">
+                                                {link.dropdown.map((item) => (
+                                                    item.toUpperCase() === 'ABOUT' ? (
+                                                        <Link
+                                                            key={item}
+                                                            to="/about"
+                                                            className="block px-6 py-3 text-[11px] font-bold border-b border-gray-800 hover:text-[#cc5500] transition-colors last:border-0"
+                                                        >
+                                                            {item}
+                                                        </Link>
+                                                    ) : item.toUpperCase() === 'RESERVATION' ? (
+                                                        <Link
+                                                            key={item}
+                                                            to="/reservation"
+                                                            className="block px-6 py-3 text-[11px] font-bold border-b border-gray-800 hover:text-[#cc5500] transition-colors last:border-0"
+                                                        >
+                                                            {item}
+                                                        </Link>
+                                                    ) : item.toUpperCase() === 'CONTACT' ? (
+                                                        <Link
+                                                            key={item}
+                                                            to="/contact"
+                                                            className="block px-6 py-3 text-[11px] font-bold border-b border-gray-800 hover:text-[#cc5500] transition-colors last:border-0"
+                                                        >
+                                                            {item}
+                                                        </Link>
+                                                    ) : item.toUpperCase() === 'OUR CHEF' ? (
+                                                        <Link
+                                                            key={item}
+                                                            to="/cheaf"
+                                                            className="block px-6 py-3 text-[11px] font-bold border-b border-gray-800 hover:text-[#cc5500] transition-colors last:border-0"
+                                                        >
+                                                            {item}
+                                                        </Link>
+                                                    ) : item.toUpperCase() === 'CART' ? (
+                                                        <NavLink
+                                                            key={item}
+                                                            to="/cart"
+                                                            className="block px-6 py-3 text-[11px] font-bold border-b border-gray-800 hover:text-[#cc5500] transition-colors last:border-0"
+                                                        >
+                                                            {item}
+                                                        </NavLink>
+                                                    ) : item.toUpperCase() === 'SHOP' ? (
+                                                        <NavLink
+                                                            key={item}
+                                                            to="/shop"
+                                                            className="block px-6 py-3 text-[11px] font-bold border-b border-gray-800 hover:text-[#cc5500] transition-colors last:border-0"
+                                                        >
+                                                            {item}
+                                                        </NavLink>
+                                                    ) : (
+                                                        <a 
+                                                            key={item} 
+                                                            href="#" 
+                                                            className="block px-6 py-3 text-[11px] font-bold border-b border-gray-800 hover:text-[#cc5500] transition-colors last:border-0"
+                                                        >
+                                                            {item}
+                                                        </a>
+                                                    )
+                                                ))}
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Logo - Center */}
+                    <a href='/' className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center">
+                        <div className="w-16 h-[1px] bg-black mb-1"></div>
+                        <h1 className="text-2xl font-serif tracking-[4px] font-bold text-gray-900 leading-none">DINENOS</h1>
+                        <p className="text-[8px] font-bold tracking-[2px] mt-1 text-gray-600">— FAST FOOD & RESTRA —</p>
+                        <div className="w-16 h-[1px] bg-black mt-1"></div>
+                    </a>
+
+                    {/* Right Side Tools */}
+                    <div className="flex items-center gap-6">
+                        <NavLink to="/reservation" className="hidden md:inline-block bg-white text-gray-800 text-[11px] font-bold px-6 py-3 border border-gray-100 shadow-sm hover:bg-[#cc5500] hover:text-white transition-all">
+                            FIND A TABLE
+                        </NavLink>
+                        <div className="flex items-center gap-4 text-gray-800">
+                            <FaRegUser className="cursor-pointer hover:text-[#cc5500]" size={18} />
+                            <TfiLayoutGrid2 className="cursor-pointer hover:text-[#cc5500]" size={18} />
+                            
+                            {/* Mobile Toggle */}
+                            <button className="lg:hidden" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+                                {isMobileMenuOpen ? <HiOutlineX size={24}/> : <HiOutlineMenuAlt3 size={24} />}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Mobile Menu Drawer */}
+                <AnimatePresence>
+                    {isMobileMenuOpen && (
+                        <motion.div 
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            className="lg:hidden bg-white border-t overflow-hidden"
+                        >
+                            <div className="flex flex-col p-4">
+                                {navLinks.map((link) => (
+                                    <div key={link.name} className="py-2 border-b border-gray-100">
+                                        <div
+                                            className="flex justify-center items-center font-bold text-sm text-gray-800 py-2 cursor-pointer"
+                                            onClick={() => setMobileOpenDropdown(mobileOpenDropdown === link.name ? null : link.name)}
+                                        >
+                                            <span>{link.name}</span>
+                                            <FaAngleDown className={`transition-transform ${mobileOpenDropdown === link.name ? 'rotate-180' : ''}`} />
+                                        </div>
+
+                                        <AnimatePresence>
+                                            {mobileOpenDropdown === link.name && (
+                                                <motion.div
+                                                    initial={{ height: 0, opacity: 0 }}
+                                                    animate={{ height: 'auto', opacity: 1 }}
+                                                    exit={{ height: 0, opacity: 0 }}
+                                                    className="overflow-hidden "
+                                                >
+                                                    <div className="flex flex-col text-center">
+                                                        {link.dropdown.map((item) => (
+                                                            item.toUpperCase() === 'ABOUT' ? (
+                                                                <NavLink
+                                                                    key={item}
+                                                                    to="/about"
+                                                                    onClick={() => setIsMobileMenuOpen(false)}
+                                                                    className="block px-6 py-3 text-[11px] font-bold border-b border-gray-100 hover:text-[#cc5500] transition-colors last:border-0"
+                                                                >
+                                                                    {item}
+                                                                </NavLink>
+                                                            ) : item.toUpperCase() === 'RESERVATION' ? (
+                                                                <NavLink
+                                                                    key={item}
+                                                                    to="/reservation"
+                                                                    onClick={() => setIsMobileMenuOpen(false)}
+                                                                    className="block px-6 py-3 text-[11px] font-bold border-b border-gray-100 hover:text-[#cc5500] transition-colors last:border-0"
+                                                                >
+                                                                    {item}
+                                                                </NavLink>
+                                                            ) : item.toUpperCase() === 'CONTACT' ? (
+                                                                <NavLink
+                                                                    key={item}
+                                                                    to="/contact"
+                                                                    onClick={() => setIsMobileMenuOpen(false)}
+                                                                    className="block px-6 py-3 text-[11px] font-bold border-b border-gray-100 hover:text-[#cc5500] transition-colors last:border-0"
+                                                                >
+                                                                    {item}
+                                                                </NavLink>
+                                                            ) : item.toUpperCase() === 'OUR CHEF' ? (
+                                                                <NavLink
+                                                                    key={item}
+                                                                    to="/cheaf"
+                                                                    onClick={() => setIsMobileMenuOpen(false)}
+                                                                    className="block px-6 py-3 text-[11px] font-bold border-b border-gray-100 hover:text-[#cc5500] transition-colors last:border-0"
+                                                                >
+                                                                    {item}
+                                                                </NavLink>
+                                                            ) : item.toUpperCase() === 'CART' ? (
+                                                                <NavLink
+                                                                    key={item}
+                                                                    to="/cart"
+                                                                    onClick={() => setIsMobileMenuOpen(false)}
+                                                                    className="block px-6 py-3 text-[11px] font-bold border-b border-gray-100 hover:text-[#cc5500] transition-colors last:border-0"
+                                                                >
+                                                                    {item}
+                                                                </NavLink>
+                                                            ) : item.toUpperCase() === 'SHOP' ? (
+                                                                <NavLink
+                                                                    key={item}
+                                                                    to="/shop"
+                                                                    onClick={() => setIsMobileMenuOpen(false)}
+                                                                    className="block px-6 py-3 text-[11px] font-bold border-b border-gray-100 hover:text-[#cc5500] transition-colors last:border-0"
+                                                                >
+                                                                    {item}
+                                                                </NavLink>
+                                                            ) : (
+                                                                <a
+                                                                    key={item}
+                                                                    href="#"
+                                                                    className="block px-6 py-3 text-[11px] font-bold border-b border-gray-100 hover:text-[#cc5500] transition-colors last:border-0"
+                                                                >
+                                                                    {item}
+                                                                </a>
+                                                            )
+                                                        ))}
+                                                    </div>
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
+                                    </div>
+                                ))}
+
+                                <NavLink to="/reservation" onClick={() => setIsMobileMenuOpen(false)} className="mt-4 block w-full bg-[#cc5500] text-white py-3 font-bold text-sm text-center">
+                                    FIND A TABLE
+                                </NavLink>
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </div>
+        </nav>
+    );
 };
 
 export default Navbar;

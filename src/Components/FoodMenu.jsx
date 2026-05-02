@@ -1,187 +1,115 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaStar, FaRegStar, FaEye } from 'react-icons/fa';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { MdKeyboardDoubleArrowUp, MdArrowForwardIos } from 'react-icons/md';
 
-const MenuPage = () => {
-  const [activeTab, setActiveTab] = useState('ALL');
-  const [menuItems, setMenuItems] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [mealDbLoading, setMealDbLoading] = useState(false);
-  const [mealDbError, setMealDbError] = useState(null);
-  useEffect(() => {
-    let mounted = true;
-    const fetchDummy = async () => {
-      try {
-        setLoading(true);
-        const res = await fetch('https://dummyjson.com/products/search?q=food');
-        if (!res.ok) throw new Error(`Fetch failed: ${res.status}`);
-        const data = await res.json();
-        if (!mounted) return;
-        const mapped = (data.products || []).map(p => ({
-          id: p.id,
-          category: (p.category || 'unknown').toUpperCase(),
-          name: p.title || p.name,
-          price: Number(p.price) || 0,
-          oldPrice: Number(p.price) ? Number(p.price) + Math.ceil(Number(p.price) * 0.1) : 0,
-          rating: Math.round(p.rating || 0),
-          image: (p.thumbnail || (p.images && p.images[0])) || '',
-          discount: '-5%'
-        }));
-        setMenuItems(mapped);
-      } catch (err) {
-        if (mounted) setError(err.message || 'Failed to load menu');
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    };
-    fetchDummy();
-    return () => { mounted = false; };
-  }, []);
-  // Filter items based on active tab
-  const filteredItems = activeTab === 'ALL'
-    ? menuItems
-    : menuItems.filter(item => item.category === activeTab);
+const menuData = [
+  {
+    id: 1,
+    name: 'CHICHA MORADA',
+    price: '$33.00',
+    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500&auto=format&fit=crop',
+  },
+  {
+    id: 2,
+    name: "TOMMY'S MARGARITA",
+    price: '$30.00',
+    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500&auto=format&fit=crop',
+  },
+  {
+    id: 3,
+    name: 'PRICKLY PEAR TONIC',
+    price: '$15.00',
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=500&auto=format&fit=crop',
+  },
+  {
+    id: 4,
+    name: 'CRISPY SKIN CHICKEN',
+    price: '$15.00',
+    image: 'https://images.unsplash.com/photo-1432139555190-58524dae6a55?q=80&w=500&auto=format&fit=crop',
+  },
+];
 
-  if (loading) return (<div className="min-h-screen flex items-center justify-center">Loading menu...</div>);
-  if (error) return (<div className="min-h-screen flex items-center justify-center text-red-600">Error: {error}</div>);
-
+const FoodMenu = () => {
   return (
-    <div className="bg-white min-h-screen py-16 px-4">
-      {/* --- HEADER --- */}
-      <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-black text-[#0f172a] uppercase tracking-wider mb-8">
-          Delicious Menu
-        </h1>
-
-        {/* --- CATEGORY TABS --- */}
-        <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8 border-y border-gray-100 py-4 overflow-x-auto">
-          {(() => {
-            const cats = ['ALL', ...Array.from(new Set(menuItems.map(i => i.category)))];
-            return cats.map((cat, idx) => (
-              <React.Fragment key={cat}>
-                <button
-                  onClick={() => setActiveTab(cat)}
-                  className={`text-xs md:text-sm font-bold tracking-widest transition-colors whitespace-nowrap ${
-                    activeTab === cat ? 'text-[#b91c1c]' : 'text-gray-500 hover:text-black'
-                  }`}
-                >
-                  {cat}
-                </button>
-                {idx !== cats.length - 1 && (
-                  <span className="text-[#b91c1c] hidden md:block">•</span>
-                )}
-              </React.Fragment>
-            ));
-          })()}
+    <div className="relative min-h-screen bg-white py-20 px-6 font-sans">
+      
+      {/* --- HEADER SECTION --- */}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="text-center mb-16"
+      >
+        <div className="flex justify-center gap-1 mb-4">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="w-2 h-2 rotate-45 bg-orange-500"></div>
+          ))}
         </div>
-      </div>
+        <h2 className="text-4xl md:text-5xl font-serif text-gray-900 mb-4 tracking-wider">
+          OUR SET MENUS
+        </h2>
+        <p className="text-gray-500 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+          A restaurant is a business that prepares and serves food and drinks to customers. 
+          Meals are generally served.
+        </p>
+      </motion.div>
 
       {/* --- MENU GRID --- */}
-      <div className="max-w-7xl mx-auto">
-        <motion.div 
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          <AnimatePresence mode='popLayout'>
-            {filteredItems.map((item) => (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
-                className="bg-white rounded-xl overflow-hidden shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1)] border border-gray-50 group"
-              >
-                {/* Image Section */}
-                <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={item.image} 
-                    alt={item.name} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 right-3 bg-[#b91c1c] text-white text-[10px] font-bold px-2 py-1 rounded">
-                    {item.discount}
-                  </div>
-                </div>
-
-                {/* Content Section */}
-                <div className="p-6">
-                  {/* Rating */}
-                  <div className="flex gap-1 mb-2">
-                    {[...Array(5)].map((_, i) => (
-                      i < item.rating 
-                        ? <FaStar key={i} className="text-[#f3a833] text-sm" />
-                        : <FaRegStar key={i} className="text-gray-300 text-sm" />
-                    ))}
-                  </div>
-
-                  <h3 className="text-xl font-bold text-gray-800 mb-2">{item.name}</h3>
-                  
-                  <div className="flex items-center gap-2 mb-6">
-                    <span className="text-[#b91c1c] font-black text-lg">${item.price.toFixed(2)}</span>
-                    <span className="text-gray-400 line-through text-sm">${item.oldPrice.toFixed(2)}</span>
-                  </div>
-
-                  {/* Buttons */}
-                  <div className="flex gap-3">
-                    <button className="flex-1 border border-gray-200 py-2 rounded uppercase text-[10px] font-bold tracking-wider hover:bg-black hover:text-white transition-colors">
-                      Add to Cart
-                    </button>
-                    <button className="flex-1 border border-gray-200 py-2 rounded uppercase text-[10px] font-bold tracking-wider hover:bg-black hover:text-white transition-colors">
-                      Product Details
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {/* --- VIEW ALL BUTTON --- */}
-        <div className="flex flex-col items-center mt-16">
-          <div className="flex gap-4">
-            <button className="bg-[#f3a833] hover:bg-[#e29622] text-white px-8 py-3 rounded font-bold uppercase text-xs flex items-center gap-2 transition-all shadow-lg active:scale-95">
-              <FaEye />
-              View All Menu
-            </button>
-            <button
-              onClick={async () => {
-                setMealDbError(null);
-                try {
-                  setMealDbLoading(true);
-                  const res = await fetch('https://www.themealdb.com/api/json/v1/1/categories.php');
-                  if (!res.ok) throw new Error(`TheMealDB fetch failed: ${res.status}`);
-                  const data = await res.json();
-                  const mapped = (data.categories || []).map(c => ({
-                    id: `m-${c.idCategory}`,
-                    category: (c.strCategory || 'MEAL').toUpperCase(),
-                    name: c.strCategory,
-                    price: 0,
-                    oldPrice: 0,
-                    rating: 0,
-                    image: c.strCategoryThumb || '',
-                    discount: ''
-                  }));
-                  setMenuItems(mapped);
-                } catch (err) {
-                  setMealDbError(err.message || 'Failed to load TheMealDB categories');
-                } finally {
-                  setMealDbLoading(false);
-                }
-              }}
-              className="bg-white border border-gray-200 px-4 py-3 rounded font-bold uppercase text-xs hover:bg-gray-50"
-            >
-              Load MealDB
-            </button>
-          </div>
-          {mealDbLoading && <div className="text-sm text-gray-600 mt-3">Loading categories from TheMealDB...</div>}
-          {mealDbError && <div className="text-sm text-red-600 mt-3">{mealDbError}</div>}
-        </div>
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+        {menuData.map((item, index) => (
+          <motion.div
+            key={item.id}
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            className="group cursor-pointer text-center"
+          >
+            <a href={`/product/${item.id}`} className="overflow-hidden mb-6 aspect-[4/5] block">
+              <motion.img
+                whileHover={{ scale: 1.1 }}
+                transition={{ duration: 0.6 }}
+                src={item.image}
+                alt={item.name}
+                className="w-full h-full object-cover"
+              />
+            </a>
+            <h3 className="text-sm font-bold text-gray-800 tracking-widest mb-2 group-hover:text-orange-600 transition-colors">
+              {item.name}
+            </h3>
+            <p className="text-orange-500 font-bold text-sm">{item.price}</p>
+          </motion.div>
+        ))}
       </div>
+
+      {/* --- FOOTER ACTION --- */}
+      <motion.div 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        className="flex justify-center"
+      >
+        <button className="flex items-center gap-3 border border-gray-200 px-8 py-3 text-[10px] font-black tracking-[0.2em] text-gray-800 uppercase hover:bg-gray-900 hover:text-white transition-all duration-300">
+          More Dishes <MdArrowForwardIos size={10} />
+        </button>
+      </motion.div>
+
+      {/* --- FLOATING SCROLL BUTTON --- */}
+      <motion.div 
+        className="fixed bottom-6 right-6 z-50"
+        whileHover={{ y: -5 }}
+      >
+        <button 
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="bg-orange-600 text-white p-3 rounded-full shadow-xl hover:bg-orange-700 transition-colors"
+        >
+          <MdKeyboardDoubleArrowUp size={24} />
+        </button>
+      </motion.div>
+
     </div>
   );
 };
 
-export default MenuPage;
+export default FoodMenu;

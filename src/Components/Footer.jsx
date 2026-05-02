@@ -1,165 +1,152 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
-  FaFacebookF, 
-  FaTwitter, 
-  FaLinkedinIn, 
-  FaCalendarAlt, 
-  FaChevronUp 
+  FaFacebookF, FaTwitter, FaBehance, FaYoutube, FaLinkedinIn, 
+  FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaArrowRight, FaChevronRight 
 } from 'react-icons/fa';
-import { GiMeal } from 'react-icons/gi';
+import { MdKeyboardDoubleArrowUp } from 'react-icons/md';
 
 const Footer = () => {
-  // Animation Variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.3 }
-    }
-  };
+  const galleryImages = [
+    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=150&h=150&fit=crop",
+    "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=150&h=150&fit=crop",
+    "https://images.unsplash.com/photo-1550966842-2862cb348d27?w=150&h=150&fit=crop",
+    "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=150&h=150&fit=crop",
+    "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=150&h=150&fit=crop",
+    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=150&h=150&fit=crop",
+  ];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const menuLinks = ["About Us", "Our Menu", "Pricing Plan", "How It Works", "Contact Us"];
 
   return (
-    <footer className="bg-[#050510] text-white pt-20 pb-10 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        
-        {/* --- MAIN FOOTER GRID --- */}
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20"
-        >
-          {/* Column 1: Logo & About */}
-          <motion.div variants={itemVariants} className="space-y-6">
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2 mb-2">
-                 <div className="relative">
-                    <GiMeal className="text-[#f3a833] text-4xl" />
-                    <div className="absolute -top-1 -right-1 w-2 h-2 bg-white rounded-full animate-pulse" />
-                 </div>
-              </div>
-              <h2 className="text-2xl font-black tracking-tighter">RESTINA</h2>
-            </div>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-              Cras incident lobotids feudist makes viramas sagittas eu valuta.
-            </p>
-            <div className="flex gap-3">
-              {[FaFacebookF, FaTwitter, FaLinkedinIn].map((Icon, i) => (
-                <a 
-                  key={i} 
-                  href="#" 
-                  className="w-9 h-9 flex items-center justify-center border border-gray-800 rounded hover:bg-[#f3a833] hover:border-[#f3a833] transition-all duration-300"
-                >
-                  <Icon size={14} className="text-gray-400 hover:text-white" />
-                </a>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Column 2: Our Menu */}
-          <motion.div variants={itemVariants}>
-            <h3 className="text-lg font-bold mb-8 tracking-tight uppercase">Our Menu</h3>
-            <ul className="space-y-4">
-              {['Breakfast', 'Lunch', 'Dinner', 'Vegetable', 'Korean Food'].map((item) => (
-                <li key={item} className="flex items-center gap-3 group cursor-pointer">
-                  <div className="w-1.5 h-1.5 bg-gray-600 rounded-full group-hover:bg-[#f3a833] transition-colors" />
-                  <span className="text-gray-400 text-sm group-hover:text-white transition-colors">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Column 3: Resources */}
-          <motion.div variants={itemVariants}>
-            <h3 className="text-lg font-bold mb-8 tracking-tight uppercase">Resources</h3>
-            <ul className="space-y-4">
-              {['Home', 'About', 'Contact', 'Blog', 'Services'].map((item) => (
-                <li key={item} className="flex items-center gap-3 group cursor-pointer">
-                  <div className="w-1.5 h-1.5 bg-gray-600 rounded-full group-hover:bg-[#f3a833] transition-colors" />
-                  <span className="text-gray-400 text-sm group-hover:text-white transition-colors">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Column 4: Recent Posts */}
-          <motion.div variants={itemVariants}>
-            <h3 className="text-lg font-bold mb-8 tracking-tight uppercase">Recent Post</h3>
-            <div className="space-y-6">
-              {[
-                {
-                  date: '12 FEBRUARY 2026',
-                  title: 'THE WONDERS OF THAI CUISINE SWEET, SALTY & SOUR',
-                  img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=100&h=100&fit=crop'
-                },
-                {
-                  date: '12 FEBRUARY 2026',
-                  title: 'PAIRING WINE WITH INDIAN FOOD: TIPS FROM A SOMMELIER',
-                  img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=100&h=100&fit=crop'
-                }
-              ].map((post, i) => (
-                <div key={i} className="flex gap-4 group cursor-pointer">
-                  <img src={post.img} className="w-16 h-16 rounded-lg object-cover" alt="post" />
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2 text-[10px] text-gray-500 font-bold uppercase">
-                      <FaCalendarAlt className="text-[#f3a833]" /> {post.date}
-                    </div>
-                    <h4 className="text-[11px] font-black leading-tight group-hover:text-[#f3a833] transition-colors">
-                      {post.title}
-                    </h4>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </motion.div>
-
-        {/* --- SUBSCRIPTION BANNER --- */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="bg-[#0a0a1d] border border-white/5 rounded-xl p-6 md:p-10 flex flex-col lg:flex-row items-center justify-between gap-6"
-        >
-          <h3 className="text-2xl font-black tracking-tight">Subscription News</h3>
-          <div className="flex w-full lg:w-auto bg-[#13132b] rounded-md overflow-hidden p-1 border border-white/10">
-            <input 
-              type="email" 
-              placeholder="Email" 
-              className="bg-transparent px-4 py-2 w-full lg:w-64 focus:outline-none text-sm text-gray-300"
-            />
-            <button className="bg-[#f3a833] hover:bg-[#e29622] text-black font-bold text-[11px] uppercase px-8 py-3 rounded transition-colors whitespace-nowrap">
-              Subscribe
-            </button>
+    <footer className="bg-[#D15E0D] text-white font-sans relative overflow-hidden">
+      
+      {/* --- TOP BRANDING & SOCIAL BAR --- */}
+      <div className="border-b border-white/20">
+        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col lg:flex-row items-center justify-between gap-8">
+          
+          {/* Logo Section */}
+          <div className="text-center lg:text-left">
+            <h1 className="text-3xl font-serif tracking-widest border-b border-t py-1 border-white/40">DINENOS</h1>
+            <p className="text-[10px] tracking-[0.3em] mt-1 opacity-80 uppercase">Fast Food & Restha</p>
           </div>
-        </motion.div>
 
-        {/* --- COPYRIGHT --- */}
-        <div className="mt-10 pt-10 border-t border-white/5 text-center">
-          <p className="text-gray-500 text-[11px] uppercase font-bold tracking-widest">
-            Copyright © RESTINA 2026. All Rights Reserved
-          </p>
+          {/* Quick Info */}
+          <div className="flex flex-col md:flex-row gap-8 md:gap-16 text-center">
+            <div>
+              <p className="text-[10px] font-bold tracking-widest opacity-70 uppercase mb-1">Book a Table</p>
+              <p className="text-xl font-bold">888 999 000 11</p>
+            </div>
+            <div>
+              <p className="text-[10px] font-bold tracking-widest opacity-70 uppercase mb-1">Opening Hours</p>
+              <p className="text-xl font-bold">08:00 AM – 12:00 PM</p>
+            </div>
+          </div>
+
+          {/* Social Links */}
+          <div className="flex gap-3">
+            {[FaFacebookF, FaTwitter, FaBehance, FaYoutube, FaLinkedinIn].map((Icon, idx) => (
+              <motion.a
+                key={idx}
+                whileHover={{ y: -3, backgroundColor: 'white', color: '#D15E0D' }}
+                href="#"
+                className="w-10 h-10 border border-white/30 flex items-center justify-center rounded-sm transition-colors"
+              >
+                <Icon size={14} />
+              </motion.a>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* --- BACK TO TOP BUTTON --- */}
-      <button 
-        onClick={scrollToTop}
-        className="fixed bottom-8 right-8 w-10 h-10 bg-[#b91c1c] text-white rounded-full flex items-center justify-center hover:bg-black transition-all shadow-lg z-50 animate-bounce"
+      {/* --- MAIN FOOTER CONTENT --- */}
+      <div className="max-w-7xl mx-auto px-6 py-20 relative">
+        
+        {/* Background Decorative Graphic (Mimicking the leaf/lemon vector) */}
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 opacity-10 pointer-events-none">
+          <svg width="200" height="200" viewBox="0 0 200 200" fill="white">
+            <path d="M100 20C60 20 20 60 20 100S60 180 100 180 180 140 180 100 140 20 100 20ZM100 160C66.9 160 40 133.1 40 100S66.9 40 100 40 160 66.9 160 100 133.1 160 100 160Z" />
+          </svg>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+          
+          {/* Column 1: Get In Touch */}
+          <div>
+            <h3 className="text-lg font-bold border-b-2 border-white w-fit pb-1 mb-8 uppercase tracking-wider">Get In Touch</h3>
+            <ul className="space-y-5 text-sm">
+              <li className="flex items-start gap-4 opacity-90">
+                <FaMapMarkerAlt className="mt-1 flex-shrink-0" />
+                <span>Silk St, Barbican, London E2Y, UK</span>
+              </li>
+              <li className="flex items-center gap-4 opacity-90">
+                <FaPhoneAlt className="flex-shrink-0" />
+                <span>+39-055-123456</span>
+              </li>
+              <li className="flex items-center gap-4 opacity-90">
+                <FaEnvelope className="flex-shrink-0" />
+                <span>booking@webexample.com</span>
+              </li>
+            </ul>
+            <button className="mt-8 flex items-center gap-2 text-xs font-bold tracking-widest uppercase hover:gap-4 transition-all">
+              Get Direction <FaArrowRight size={10} />
+            </button>
+          </div>
+
+          {/* Column 2: Pages */}
+          <div>
+            <h3 className="text-lg font-bold border-b-2 border-white w-fit pb-1 mb-8 uppercase tracking-wider">Pages</h3>
+            <ul className="space-y-4 text-sm font-medium">
+              {menuLinks.map((link) => (
+                <li key={link} className="hover:translate-x-2 transition-transform cursor-pointer opacity-90">{link}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Featured Menu */}
+          <div>
+            <h3 className="text-lg font-bold border-b-2 border-white w-fit pb-1 mb-8 uppercase tracking-wider">Featured Menu</h3>
+            <ul className="space-y-4 text-sm font-medium">
+              {menuLinks.map((link) => (
+                <li key={link} className="flex items-center gap-3 hover:translate-x-2 transition-transform cursor-pointer opacity-90">
+                  <FaChevronRight size={10} /> {link}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Gallery */}
+          <div>
+            <div className="grid grid-cols-3 gap-2">
+              {galleryImages.map((img, i) => (
+                <motion.div 
+                  key={i} 
+                  whileHover={{ scale: 1.05 }}
+                  className="aspect-square overflow-hidden rounded-sm"
+                >
+                  <img src={img} alt="Gallery item" className="w-full h-full object-cover" />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      {/* --- COPYRIGHT BAR --- */}
+      <div className="bg-black/10 py-6 text-center text-xs font-medium tracking-wide opacity-80">
+        Copyright @2023 Dinenos by <span className="font-bold">ReactThemes</span>
+      </div>
+
+      {/* --- SCROLL TO TOP --- */}
+      <motion.button 
+        whileHover={{ y: -5 }}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        className="absolute bottom-16 right-8 w-12 h-12 bg-white/10 hover:bg-white text-white hover:text-[#D15E0D] rounded-full flex items-center justify-center transition-colors shadow-xl"
       >
-        <FaChevronUp size={14} />
-      </button>
+        <MdKeyboardDoubleArrowUp size={24} />
+      </motion.button>
+
     </footer>
   );
 };

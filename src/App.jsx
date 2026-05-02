@@ -1,19 +1,31 @@
 import React from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Home from './Pages/Home'
+import AboutUsPage from './Pages/AboutUsPage'
+import ReservationPage from './Pages/ReservationPage'
+import ContactPage from './Pages/ContactPage'
+import OurCheafPage from './Pages/OurCheafPage'
+import ShopPage from './Pages/ShopPage'
+import CartDetails from './Pages/CartDetails'
+import ProductDetails from './Pages/ProductDetails'
+import CheckoutPage from './Pages/CheckoutPage'
+
 
 const App = () => {
   return (
-    <>
-    
-    
-    <Home/>
-    
-    
-    
-    
-    
-    
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home/>} />
+        <Route path="/about" element={<AboutUsPage/>} />
+        <Route path="/reservation" element={<ReservationPage/>} />
+        <Route path="/contact" element={<ContactPage/>} />
+        <Route path="/cheaf" element={<OurCheafPage/>} />
+        <Route path="/shop" element={<ShopPage/>} />
+        <Route path="/cart" element={<CartDetails/>} />
+        <Route path="/product/:id" element={<ProductDetails/>} />
+        <Route path="/checkout" element={<CheckoutPage/>} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 

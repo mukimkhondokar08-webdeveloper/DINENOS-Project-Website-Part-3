@@ -1,13 +1,14 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import Navbar from '../Components/Navbar'
 import Banner from '../Components/Banner'
-import FoodCategory from '../Components/FoodCategory'
+import WelcomePage from '../Components/WelcomePage'
 import FoodMenu from '../Components/FoodMenu'
-import SpecialOffer from '../Components/SpecialOffer'
 import SpecialChefs from '../Components/SpecialChefs'
-import Reviews from '../Components/Reviews'
 import Blog from '../Components/Blog'
 import Footer from '../Components/Footer'
+import OurStory from '../Components/OurStory'
+import Reservision from '../Components/Reservision'
 
 const Home = () => {
   return (
@@ -15,11 +16,11 @@ const Home = () => {
     
     <Navbar/>
     <Banner/>
-    <FoodCategory/>    
+    <WelcomePage/>   
     <FoodMenu/>
-    <SpecialOffer/>
+    <OurStory/>
+    <Reservision/>
     <SpecialChefs/>
-    <Reviews/>
     <Blog/>
     <Footer/>
     </>

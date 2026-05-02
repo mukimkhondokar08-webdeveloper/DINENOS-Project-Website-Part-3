@@ -1,243 +1,234 @@
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaStar, FaChevronRight, FaCheckCircle } from 'react-icons/fa';
-import { HiOutlineChevronUpDown } from 'react-icons/hi2';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { FaStar, FaPlus, FaMinus, FaSearchPlus } from 'react-icons/fa';
+import { HiOutlineShoppingBag } from 'react-icons/hi';
+import { useParams } from 'react-router-dom';
+import Footer from '../Components/Footer';
+import Navbar from '../Components/Navbar';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useNavigate } from 'react-router-dom';
 
 const ProductDetails = () => {
-  const [activeTab, setActiveTab] = useState('Description');
-  const [selectedImage, setSelectedImage] = useState("https://images.unsplash.com/photo-1563379091339-03b21bc4a4f8?q=80&w=1000&auto=format&fit=crop");
   const [quantity, setQuantity] = useState(1);
-  const [product, setProduct] = useState(null);
+  const [activeTab, setActiveTab] = useState('description');
 
-  const images = [
-    "https://images.unsplash.com/photo-1563379091339-03b21bc4a4f8?q=80&w=1000&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1567620905732-2d1ec7bb7445?q=80&w=1000&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1000&auto=format&fit=crop"
+  const products = [
+    { id: 1, name: "Bacon's Burger", price: 25.0, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800', description: "A juicy bacon burger with special sauce." },
+    { id: 2, name: 'Chicken Roast', price: 35.0, img: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?q=80&w=800', description: 'Slow roasted chicken with herbs.' },
+    { id: 3, name: 'Crispy Stir Chicken', price: 45.0, img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?q=80&w=800', description: 'Crispy stir fried chicken with spices.' },
+    { id: 4, name: 'Fresh Cashew Salad', price: 15.0, img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=800', description: 'Light cashew salad with greens.' },
+    { id: 5, name: 'Sticky Rice Sushi', price: 55.0, img: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=800', description: 'Delicate sushi with sticky rice.' },
+    { id: 6, name: 'Prawn Red Noodle', price: 32.0, img: 'https://images.unsplash.com/photo-1552611052-33e04de081de?q=80&w=800', description: 'Spicy prawn red noodle bowl.' },
   ];
 
-  useEffect(() => {
-    // fetch product data from API and populate UI
-    const fetchProduct = async () => {
-      try {
-        const res = await fetch('https://dummyjson.com/products/1');
-        if (!res.ok) throw new Error('Network response was not ok');
-        const data = await res.json();
-        setProduct(data);
-        if (data.images && data.images.length) setSelectedImage(data.images[0]);
-      } catch (err) {
-        // keep existing defaults on error
-        console.error('Failed to fetch product:', err);
+  const { id } = useParams();
+  const product = products.find((p) => p.id === parseInt(id, 10));
+
+  const navigate = useNavigate();
+
+  const addToCart = () => {
+    try {
+      const raw = localStorage.getItem('cart') || '[]';
+      const cart = JSON.parse(raw);
+
+      const existing = cart.find((c) => c.id === product.id);
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + quantity;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, img: product.img, quantity });
       }
-    };
 
-    fetchProduct();
-  }, []);
-
-  const fadeIn = {
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.5 }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      toast.success('Added to cart');
+      // navigate to cart details page
+      navigate('/cart');
+    } catch (err) {
+      console.error(err);
+      toast.error('Could not add to cart');
+    }
   };
 
-  return (
-    <div className="min-h-screen bg-white font-sans text-gray-800">
-      {/* Banner Section */}
-      <div className="relative bg-[#f5e6d3] py-16 text-center overflow-hidden">
-        {/* Background Decorative Icons (Mockup) */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-          <img src="https://www.transparenttextures.com/patterns/food.png" alt="pattern" className="w-full h-full" />
-        </div>
-        
-        <motion.h1 
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          className="text-4xl font-black text-[#0a1d37] relative z-10"
-        >
-          MENU LIST VIEW
-        </motion.h1>
-
-        {/* Breadcrumb */}
-        <div className="mt-8 inline-flex items-center bg-white px-6 py-2 rounded shadow-sm text-xs font-medium relative z-10">
-          <span className="text-gray-400">HOME</span>
-          <FaChevronRight className="mx-2 text-[8px] text-gray-400" />
-          <span className="text-gray-400">MENU</span>
-          <FaChevronRight className="mx-2 text-[8px] text-gray-400" />
-          <span className="text-gray-400">MENU LIST VIEW</span>
-          <FaChevronRight className="mx-2 text-[8px] text-gray-400" />
-          <span className="text-red-700">DARIA SHEVTSOVA</span>
-        </div>
+  if (!product) {
+    return (
+      <div className="w-full py-20 text-center">
+        <h2 className="text-2xl font-bold">Product not found</h2>
+        <p className="mt-3 text-gray-500">The product you requested does not exist.</p>
       </div>
+    );
+  }
 
-      <div className="max-w-6xl mx-auto px-4 py-12">
+  return (
+    <>
+    <Navbar/>
+    
+      <div className="w-full bg-white font-sans overflow-hidden">
+      
+      {/* --- HERO BANNER SECTION --- */}
+      <section className="relative h-[300px] md:h-[400px] flex flex-col items-center justify-center text-white text-center">
+        {/* Background Image with Dark Overlay */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center z-0"
+          style={{ backgroundImage: `url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2000')` }}
+        >
+          <div className="absolute inset-0 bg-black/70"></div>
+        </div>
+
+        <div className="relative z-10">
+          <div className="flex justify-center gap-1 mb-2">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="w-1.5 h-1.5 rotate-45 bg-[#E65C00]"></div>
+            ))}
+          </div>
+          <p className="text-lg md:text-xl font-serif">Menu Details</p>
+          <h1 className="text-5xl md:text-7xl font-serif mt-2">Dinenos Menus</h1>
+        </div>
+      </section>
+
+      {/* --- MAIN PRODUCT CONTENT --- */}
+      <section className="py-16 md:py-24 px-6 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
           
-          {/* Left: Product Images */}
-          <motion.div {...fadeIn} className="space-y-4">
-            <div className="rounded-xl overflow-hidden shadow-lg border border-gray-100">
-              <AnimatePresence mode="wait">
-                <motion.img 
-                  key={selectedImage}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  src={selectedImage} 
-                  alt="Main Product" 
-                  className="w-full h-[400px] object-cover"
-                />
-              </AnimatePresence>
-            </div>
-            <div className="grid grid-cols-4 gap-4">
-              {images.map((img, idx) => (
-                <button 
-                  key={idx} 
-                  onClick={() => setSelectedImage(img)}
-                  className={`rounded-lg overflow-hidden border-2 transition-all ${selectedImage === img ? 'border-orange-500 scale-105' : 'border-transparent'}`}
-                >
-                  <img src={img} alt="thumb" className="w-full h-20 object-cover" />
-                </button>
-              ))}
+          {/* Product Image Section */}
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="relative group"
+          >
+            <img 
+              src={product.img}
+              alt={product.name}
+              className="w-full h-auto object-cover rounded-sm shadow-lg"
+            />
+            <div className="absolute top-4 right-4 bg-white p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+              <FaSearchPlus className="text-gray-600" />
             </div>
           </motion.div>
 
-          {/* Right: Product Info */}
-          <motion.div {...fadeIn} transition={{ delay: 0.2 }} className="space-y-6">
-            <h2 className="text-3xl font-bold text-[#0a1d37]">{product ? product.title : 'Daria Shevtsova'}</h2>
+          {/* Product Info Section */}
+          <motion.div 
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col"
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <div className="flex text-[#FFB800] text-xs">
+                {[...Array(5)].map((_, i) => <FaStar key={i} />)}
+              </div>
+              <span className="text-gray-400 text-[10px] uppercase tracking-widest">(Customer Review)</span>
+            </div>
+
+            <h2 className="text-[#E65C00] font-bold text-xl mb-2">${product.price.toFixed(2)}</h2>
+            <h1 className="text-4xl font-serif text-gray-900 mb-6">{product.name}</h1>
             
-            <div className="flex items-center gap-1 text-yellow-400">
-              {[...Array(5)].map((_, i) => <FaStar key={i} size={14} />)}
-            </div>
+            <p className="text-gray-500 text-sm leading-relaxed mb-8">{product.description}</p>
 
-            <div className="flex items-baseline gap-3">
-              <span className="text-2xl font-bold text-gray-900">${product ? product.price : '57.95'}</span>
-              {product && product.price && product.discountPercentage ? (
-                <span className="text-lg text-red-500 line-through font-medium">${(product.price / (1 - product.discountPercentage / 100)).toFixed(2)}</span>
-              ) : (
-                <span className="text-lg text-red-500 line-through font-medium">$61.00</span>
-              )}
-            </div>
-
-            <p className="text-gray-500 text-sm leading-relaxed">
-              Homemade pizza crust, pizza sauce, mozzarella cheese, olive oil, fresh basil, cherry 
-              tomatoes, garlic, oregano, black pepper, sea salt, mushrooms, bell peppers, onions.
-            </p>
-
-            {/* Options */}
-            <div className="space-y-4 pt-4 border-t border-gray-100">
-              <div className="flex items-center gap-8">
-                <span className="text-sm font-bold w-24">Select Option</span>
-                <div className="flex gap-4">
-                  <label className="flex items-center gap-2 text-xs cursor-pointer">
-                    <input type="radio" name="drink" className="accent-red-600" /> Coca-Cola
-                  </label>
-                  <label className="flex items-center gap-2 text-xs cursor-pointer">
-                    <input type="radio" name="drink" defaultChecked className="accent-red-600" /> 7UP
-                  </label>
-                </div>
+            {/* Cart Actions */}
+            <div className="flex items-center gap-4 mb-10">
+              <div className="flex border border-gray-200">
+                <button 
+                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                  className="px-4 py-2 hover:bg-gray-50 transition-colors"
+                >
+                  <FaMinus className="text-[10px]" />
+                </button>
+                <span className="px-6 py-2 border-x border-gray-200 font-bold text-sm flex items-center">
+                  {quantity}
+                </span>
+                <button 
+                  onClick={() => setQuantity(quantity + 1)}
+                  className="px-4 py-2 hover:bg-gray-50 transition-colors"
+                >
+                  <FaPlus className="text-[10px]" />
+                </button>
               </div>
 
-              <div className="flex items-center gap-8">
-                <span className="text-sm font-bold w-24">Size</span>
-                <div className="flex gap-4">
-                  {['Large', 'Medium', 'Small'].map((size) => (
-                    <label key={size} className="flex items-center gap-2 text-xs cursor-pointer">
-                      <input type="radio" name="size" defaultChecked={size === 'Medium'} className="accent-red-600" /> {size}
-                    </label>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Quantity & CTA */}
-            <div className="flex items-center gap-4 pt-4">
-              <div className="flex items-center border rounded overflow-hidden">
-                <input 
-                  type="number" 
-                  value={quantity} 
-                  min={1}
-                  onChange={(e) => {
-                    const v = parseInt(e.target.value, 10);
-                    setQuantity(Number.isNaN(v) ? 1 : Math.max(1, v));
-                  }}
-                  className="w-12 py-2 text-center text-sm outline-none"
-                />
-                <div className="flex flex-col border-l bg-gray-50">
-                  <button className="px-1 text-[10px] hover:bg-gray-200" onClick={() => setQuantity(q => q + 1)}>+</button>
-                  <button className="px-1 text-[10px] hover:bg-gray-200 border-t" onClick={() => setQuantity(q => q > 1 ? q - 1 : 1)}>-</button>
-                </div>
-              </div>
               <motion.button 
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="bg-[#f39c12] text-white px-8 py-2.5 rounded text-xs font-bold uppercase tracking-wider hover:bg-orange-600 transition-colors"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-[#E65C00] text-white flex items-center gap-2 px-8 py-3 text-[10px] font-black uppercase tracking-widest shadow-md"
+                onClick={addToCart}
               >
+                <HiOutlineShoppingBag size={16} />
                 Add to Cart
               </motion.button>
             </div>
 
-            {/* Meta */}
-            <div className="pt-6 space-y-2 text-xs">
-              <p><span className="font-bold w-24 inline-block">Categories:</span> <span className="text-gray-500">Shop, Chicken</span></p>
-              <p><span className="font-bold w-24 inline-block">Tags:</span> <span className="text-gray-500">Food, Drinks</span></p>
-              <p><span className="font-bold w-24 inline-block">SKU:</span> <span className="text-gray-500">product1_2_6</span></p>
+            {/* Metadata & Ingredients */}
+            <div className="border-t border-gray-100 pt-6">
+              <p className="text-xs mb-4">
+                <span className="font-bold uppercase tracking-widest text-gray-900">Category:</span>
+                <span className="text-gray-500 ml-2">Dinner</span>
+              </p>
+              
+              <h3 className="font-serif text-xl mb-4">Ingredients Of Dinner:</h3>
+              <div className="grid grid-cols-2 gap-y-2 text-[11px] text-gray-500 leading-relaxed uppercase tracking-tighter">
+                <p>450g All purpose flour</p>
+                <p>1 tablespoon refined oil</p>
+                <p>2 large onion</p>
+                <p>1 inch ginger</p>
+                <p>300g chopped chicken</p>
+                <p>3 green chili</p>
+                <p>Salt as required</p>
+                <p>2 teaspoon soy sauce</p>
+              </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Tabs Section */}
-        <div className="mt-20">
-          <div className="flex border-b border-gray-200 bg-[#fdf8f2]">
-            {['Description', 'Specifications', 'Post a comment'].map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-6 py-3 text-xs font-bold uppercase transition-all ${
-                  activeTab === tab ? 'bg-white text-red-700 border-t-2 border-red-700' : 'text-gray-600'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
+        {/* --- TABS SECTION --- */}
+        <div className="mt-20 border-t border-gray-100 pt-10">
+          <div className="flex gap-10 mb-8 border-b border-gray-100">
+            <button 
+              onClick={() => setActiveTab('description')}
+              className={`pb-4 text-xs font-black uppercase tracking-widest transition-all ${activeTab === 'description' ? 'text-[#E65C00] border-b-2 border-[#E65C00]' : 'text-gray-400'}`}
+            >
+              Description
+            </button>
+            <button 
+              onClick={() => setActiveTab('reviews')}
+              className={`pb-4 text-xs font-black uppercase tracking-widest transition-all ${activeTab === 'reviews' ? 'text-[#E65C00] border-b-2 border-[#E65C00]' : 'text-gray-400'}`}
+            >
+              Reviews (1)
+            </button>
           </div>
-          
-          <div className="p-8 border border-t-0 rounded-b-xl bg-[#fdfcfb]">
-            <AnimatePresence mode="wait">
-              {activeTab === 'Description' && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="space-y-6 text-sm text-gray-500 leading-relaxed"
-                >
-                  <p>
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
-                  </p>
-                  
-                  <div className="space-y-3">
-                    {[
-                      "One popular belief, Lorem Ipsum is not simply random.",
-                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-                      "To popular belief, Lorem Ipsum is not simply random.",
-                      "Contrary to popular belief, Lorem Ipsum is not simply random.",
-                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-                    ].map((item, i) => (
-                      <div key={i} className="flex items-center gap-3">
-                        <FaCheckCircle className="text-orange-400" size={14} />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
 
-                  <p>
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+          <div className="flex flex-col md:flex-row gap-10 items-start">
+            <div className="flex-1 text-sm text-gray-500 leading-7 space-y-6">
+              <p>
+                Now, take a deep mixing bowl and add refined oil followed by all-purpose flour and salt. Mix well with enough water and 
+                knead the mixture into a smooth dough. Knead well and ensure that no lumps are formed. Take another mixing bowl and add 
+                chicken followed by chopped vegetables, mix well and combine everything together. Then, add soy sauce to the chicken mix 
+                and stir well. Now take the prepared dough and roll out small balls out of it.
+              </p>
+              <p>
+                Using a rolling pin, flatten the balls in a square shape and add the chicken and veggies stuffing at the center. Bring the edges 
+                close and secure them to make a momo. Repeat this process with the remaining balls.
+              </p>
+            </div>
+            
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="w-full md:w-[300px] grid grid-cols-2 gap-4"
+            >
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=300" className="w-full h-24 object-cover rounded shadow-sm" alt="step 1" />
+              <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=300" className="w-full h-24 object-cover rounded shadow-sm" alt="step 2" />
+              <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=300" className="w-full h-24 object-cover rounded shadow-sm col-span-2" alt="step 3" />
+            </motion.div>
           </div>
         </div>
-      </div>
+      </section>
+      
     </div>
+    
+    
+    <Footer/>
+    
+    </>
   );
 };
 

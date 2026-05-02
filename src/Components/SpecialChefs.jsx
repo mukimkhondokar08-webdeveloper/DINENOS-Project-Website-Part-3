@@ -1,128 +1,137 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { FaFacebookF, FaTwitter, FaLinkedinIn, FaEye } from 'react-icons/fa';
-import { GiForkKnifeSpoon } from 'react-icons/gi';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Pagination } from 'swiper/modules';
+import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
 
-const ChefsPage = () => {
-  const chefs = [
-    {
-      id: 1,
-      name: 'NATHANEAL DOWN',
-      role: 'Main Chef',
-      image: 'https://img.freepik.com/free-photo/portrait-male-chef-looking-at-camera_23-2148763155.jpg?t=st=1721010000~exp=1721013600~hmac=...', // Replace with local image
-    },
-    {
-      id: 2,
-      name: 'PELICAN STEVE',
-      role: 'Executive Chef',
-      image: 'https://img.freepik.com/free-photo/female-chef-showing-dish_23-2148763143.jpg',
-    },
-    {
-      id: 3,
-      name: 'DYLAN MERINGUE',
-      role: 'Master Chef',
-      image: 'https://img.freepik.com/free-photo/medium-shot-chef-posing-with-arms-crossed_23-2148763168.jpg',
-    },
-    {
-      id: 4,
-      name: 'FERGUS DOUCHEBAG',
-      role: 'Executive Chef',
-      image: 'https://img.freepik.com/free-photo/smiling-female-chef-pointing-sideways_23-2148763132.jpg',
-    },
-  ];
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/pagination';
 
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 },
-    },
-  };
+const chefsData = [
+  {
+    id: 1,
+    name: "ALICE CAPSEY",
+    role: "MANAGER",
+    image: "https://i.ibb.co/XF3qPZc/chef1.png", // Replace with your image URL
+  },
+  {
+    id: 2,
+    name: "DANNI WYATT",
+    role: "FOUNDER",
+    image: "https://i.ibb.co/DkqmGkH/chef2.png", // Replace with your image URL
+  },
+  {
+    id: 3,
+    name: "JOE ROOT",
+    role: "FINANCE MANAGER",
+    image: "https://i.ibb.co/M9D8H5K/chef3.png", // Replace with your image URL
+  },
+  {
+    id: 4,
+    name: "HERRY BROOK",
+    role: "COOK",
+    image: "https://i.ibb.co/3WqP7h1/chef4.png", // Replace with your image URL
+  },
+  // Adding extra chefs for slider demonstrations
+  {
+    id: 5,
+    name: "SARAH TAYLOR",
+    role: "EXECUTIVE CHEF",
+    image: "https://i.ibb.co/XF3qPZc/chef1.png", // Reuse image for example
+  },
+];
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  };
+const SocialOverlay = () => (
+  <div className="absolute right-0 top-1/2 -translate-y-1/2 bg-[#d1612b] p-3 flex flex-col gap-4 text-white z-10 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+    <a href="#" className="hover:opacity-80"><FaFacebookF size={16} /></a>
+    <a href="#" className="hover:opacity-80"><FaTwitter size={16} /></a>
+    <a href="#" className="hover:opacity-80"><FaInstagram size={16} /></a>
+    <a href="#" className="hover:opacity-80"><FaLinkedinIn size={16} /></a>
+  </div>
+);
 
-  return (
-    <div className="bg-white py-20 px-4 md:px-10">
-      {/* --- HEADER --- */}
-      <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-5xl font-black text-[#0f172a] uppercase tracking-wide">
-          Meet Our Special Chefs
-        </h2>
-      </div>
-
-      {/* --- CHEFS GRID --- */}
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
-      >
-        {chefs.map((chef) => (
-          <motion.div
-            key={chef.id}
-            variants={cardVariants}
-            whileHover={{ y: -10 }}
-            className="relative bg-white rounded-xl overflow-hidden shadow-lg group"
-          >
-            {/* Top Half: Image Section */}
-            <div className="relative bg-[#f1f5f9] h-80 overflow-hidden">
-              <img
-                src={chef.image}
-                alt={chef.name}
-                className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500"
-              />
-              {/* Role Badge */}
-              <div className="absolute bottom-0 left-0 bg-[#a11d21] text-white text-[10px] font-bold px-4 py-2 uppercase tracking-tighter">
-                {chef.role}
-              </div>
-            </div>
-
-            {/* Bottom Half: Info Section */}
-            <div className="p-6 relative">
-              <h3 className="text-lg font-black text-slate-800 mb-4 tracking-tight">
-                {chef.name}
-              </h3>
-
-              {/* Social Icons */}
-              <div className="flex gap-2">
-                {[FaFacebookF, FaTwitter, FaLinkedinIn].map((Icon, idx) => (
-                  <a
-                    key={idx}
-                    href="#"
-                    className="w-8 h-8 flex items-center justify-center border border-gray-200 rounded text-gray-400 hover:bg-[#a11d21] hover:text-white hover:border-[#a11d21] transition-all duration-300"
-                  >
-                    <Icon size={14} />
-                  </a>
-                ))}
-              </div>
-
-              {/* Decorative Cutlery Background Icon */}
-              <div className="absolute bottom-4 right-4 opacity-10 -rotate-45">
-                <GiForkKnifeSpoon size={50} className="text-gray-400" />
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
-
-      {/* --- BUTTON --- */}
-      <div className="flex justify-center mt-16">
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="bg-[#f3a833] hover:bg-[#e29622] text-white px-8 py-4 rounded-md font-bold uppercase text-xs flex items-center gap-2 transition-all shadow-[0_4px_15px_rgba(243,168,51,0.4)]"
-        >
-          <FaEye />
-          View All Chef
-        </motion.button>
-      </div>
+const ChefCard = ({ chef }) => (
+  <div className="flex flex-col items-center lg:items-start group">
+    {/* Image Container with Social Overlay */}
+    <div className="relative overflow-hidden w-full aspect-[3/4] bg-[#e5e7eb] mb-5">
+      <img
+        src={chef.image}
+        alt={chef.name}
+        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+      />
+      <SocialOverlay />
     </div>
+
+    {/* Text Details */}
+    <div className="text-center lg:text-left">
+      <h3 className="text-xl font-serif text-gray-900 tracking-wide">{chef.name}</h3>
+      <p className="text-sm font-bold text-[#d1612b] tracking-widest mt-1 uppercase">
+        {chef.role}
+      </p>
+    </div>
+  </div>
+);
+
+const ChefsSection = () => {
+  return (
+    <section className="bg-white py-20 px-5 md:px-10 lg:px-20">
+      <div className="max-w-[1500px] mx-auto">
+        
+        {/* --- HEADER SECTION --- */}
+        <div className="mb-16">
+          {/* Decorative dots icon */}
+          <div className="flex gap-1 mb-5">
+            <div className="w-2.5 h-2.5 rotate-45 bg-[#d1612b]"></div>
+            <div className="w-2.5 h-2.5 rotate-45 bg-[#d1612b]"></div>
+            <div className="w-2.5 h-2.5 rotate-45 bg-[#d1612b]"></div>
+          </div>
+          
+          <h2 className="text-4xl md:text-5xl font-serif text-gray-900 leading-tight tracking-tight mb-5">
+            OUR POPULAR CHEFS
+          </h2>
+          <p className="text-gray-600 text-base max-w-xl leading-relaxed">
+            A restaurant is a business that prepares and serves food and drinks to customers.
+            Meals are generally served.
+          </p>
+        </div>
+
+        {/* --- CHEFS SLIDER --- */}
+        {/* Swiper JS configuration makes it highly responsive */}
+        <Swiper
+          modules={[Autoplay, Pagination]}
+          spaceBetween={30}
+          slidesPerView={1} // Mobile default
+          loop={true}
+          autoplay={{
+            delay: 4000,
+            disableOnInteraction: false,
+          }}
+          pagination={{ clickable: true, dynamicBullets: true }}
+          breakpoints={{
+            // when window width is >= 640px (Tablet/Large Phone)
+            640: {
+              slidesPerView: 2,
+            },
+            // when window width is >= 1024px (Laptop)
+            1024: {
+              slidesPerView: 3,
+            },
+            // when window width is >= 1280px (Large Desktop - match original image)
+            1280: {
+              slidesPerView: 4,
+            },
+          }}
+          className="chefSwiper"
+        >
+          {chefsData.map((chef) => (
+            <SwiperSlide key={chef.id} className="pb-16 pt-2"> {/* Added padding for swiper pagination */}
+              <ChefCard chef={chef} />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+    </section>
   );
 };
 
-export default ChefsPage;
+export default ChefsSection;
