@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { IoCloseOutline } from 'react-icons/io5';
 import { FaTruck } from 'react-icons/fa';
 import Footer from '../Components/Footer';
@@ -175,16 +175,11 @@ const CartDetails = () => {
                 <span className="text-[11px] font-bold text-gray-900">${formatPrice(total)}</span>
               </div>
 
-          <motion.button
-          type="button"
-          onClick={() => navigate('/checkout')}
-          whileHover={{ backgroundColor: '#cc5200' }}
-          whileTap={{ scale: 0.98 }}
-          className="w-full bg-[#E65C00] text-white py-4 text-[11px] font-black uppercase tracking-[0.2em] shadow-lg transition-colors"
-          >
-          Confirm Order
-          </motion.button>
-            </div>
+              <Link to="/checkout" className="w-full md:w-auto bg-[#E65C00] text-white px-6 py-2.5 text-[10px] font-black uppercase tracking-widest hover:bg-[#cc5200] transition-colors flex items-center justify-center no-underline">
+                Proceed to Checkout
+              </Link>
+
+          </div>
           </motion.div>
         </div>
       </section>

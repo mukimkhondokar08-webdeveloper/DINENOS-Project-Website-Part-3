@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaStar, FaPlus, FaMinus, FaSearchPlus } from 'react-icons/fa';
 import { HiOutlineShoppingBag } from 'react-icons/hi';
-import { useParams } from 'react-router-dom';
+import { useParams, useLocation } from 'react-router-dom';
 import Footer from '../Components/Footer';
 import Navbar from '../Components/Navbar';
 import { toast, ToastContainer } from 'react-toastify';
@@ -23,7 +23,9 @@ const ProductDetails = () => {
   ];
 
   const { id } = useParams();
-  const product = products.find((p) => p.id === parseInt(id, 10));
+  const location = useLocation();
+  const stateProduct = location.state && location.state.product ? location.state.product : null;
+  const product = stateProduct || products.find((p) => p.id === parseInt(id, 10));
 
   const navigate = useNavigate();
 
@@ -45,18 +47,25 @@ const ProductDetails = () => {
       navigate('/cart');
     } catch (err) {
       console.error(err);
+      // Ensure price is a number whether product.price is a number or a formatted string like "$33.00"
+      const priceNumber = (() => {
+        if (!product) return 0;
+        if (typeof product.price === 'number') return product.price;
+        const parsed = parseFloat(String(product.price).replace(/[^0-9.-]+/g, ''));
+        return Number.isFinite(parsed) ? parsed : 0;
+      })();
       toast.error('Could not add to cart');
     }
   };
 
   if (!product) {
     return (
-      <div className="w-full py-20 text-center">
-        <h2 className="text-2xl font-bold">Product not found</h2>
-        <p className="mt-3 text-gray-500">The product you requested does not exist.</p>
-      </div>
-    );
-  }
+          if (existing) {
+            existing.quantity = (existing.quantity || 1) + quantity;
+          } else {
+            cart.push({ id: product.id, name: product.name, price: priceNumber, img: product.img, quantity });
+          }
+        );
 
   return (
     <>
@@ -138,7 +147,7 @@ const ProductDetails = () => {
                   {quantity}
                 </span>
                 <button 
-                  onClick={() => setQuantity(quantity + 1)}
+                <h2 className="text-[#E65C00] font-bold text-xl mb-2">${priceNumber.toFixed(2)}</h2>
                   className="px-4 py-2 hover:bg-gray-50 transition-colors"
                 >
                   <FaPlus className="text-[10px]" />

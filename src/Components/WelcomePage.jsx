@@ -1,17 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link, useNavigate } from 'react-router-dom';
 import { GiBarbecue, GiWineGlass, GiCookingPot, GiFruitBowl } from 'react-icons/gi';
 import { MdKeyboardDoubleArrowUp } from 'react-icons/md';
 
 const menuItems = [
-  { id: 1, name: 'Chicha Morada', price: '$33.00', icon: <GiWineGlass /> },
-  { id: 2, name: "Tommy's Margarita", price: '$30.00', icon: <GiWineGlass /> },
-  { id: 3, name: 'Prickly Pear Tonic', price: '$15.00', icon: <GiFruitBowl /> },
-  { id: 4, name: 'Crispy Skin Chicken', price: '$15.00', icon: <GiBarbecue /> },
-  { id: 5, name: 'Wild Mushroom Arancini', price: '$10.00', icon: <GiCookingPot /> },
+  { id: 1, name: 'Chicha Morada', price: '$33.00', img: 'https://beyondmeresustenance.com/wp-content/uploads/2019/07/Chicha-Morada-Recipe-4.jpg' },
+  { id: 2, name: "Tommy's Margarita", price: '$30.00', img: 'https://www.cheersmrforbes.com/wp-content/uploads/2021/08/tommys-margarita.jpg' },
+  { id: 3, name: 'Prickly Pear Tonic', price: '$15.00', img: 'https://www.northcanna.com/cdn/shop/files/NorthHighTonicsPricklyPearLimeTHCSeltzer2.png?v=1705720687' },
+  { id: 4, name: 'Crispy Skin Chicken', price: '$15.00', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR03rhpD7AfUFwX3Fy6QN1e5H4Ns3RaEub78w&s' },
+  { id: 5, name: 'Wild Mushroom Arancini', price: '$10.00',img: 'https://annasfamilykitchen.com/wp-content/uploads/2021/12/arancini.jpg' },
 ];
 
+const MotionLink = motion(Link);
+
 const WelcomeSection = () => {
+  const navigate = useNavigate()
   return (
     <div className="relative min-h-screen bg-white flex items-center justify-center py-16 px-4 md:px-8 lg:px-16 overflow-hidden">
       
@@ -84,16 +88,21 @@ const WelcomeSection = () => {
           className="lg:col-span-4 space-y-6"
         >
           {menuItems.map((item) => (
-            <motion.div 
+            <MotionLink
               key={item.id}
               whileHover={{ x: 10 }}
+              to={`/product/${item.id}`}
+              state={{ product: item }}
               className="flex items-center gap-4 group cursor-pointer"
             >
               <div className="w-16 h-16 bg-gray-100 flex items-center justify-center overflow-hidden rounded-sm">
-                {/* Simulated thumbnails from Screenshot 2026-05-01 220843.jpg */}
-                <div className="text-2xl text-gray-400 group-hover:text-orange-500 transition-colors">
-                  {item.icon}
-                </div>
+                {item.img ? (
+                  <img src={item.img} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                ) : (
+                  <div className="text-2xl text-gray-400 group-hover:text-orange-500 transition-colors">
+                    {item.icon}
+                  </div>
+                )}
               </div>
               <div>
                 <h4 className="text-gray-800 font-serif text-lg group-hover:text-orange-600 transition-colors">
@@ -101,7 +110,7 @@ const WelcomeSection = () => {
                 </h4>
                 <p className="text-orange-500 font-bold text-sm">{item.price}</p>
               </div>
-            </motion.div>
+            </MotionLink>
           ))}
         </motion.div>
 

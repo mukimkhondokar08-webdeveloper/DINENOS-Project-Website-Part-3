@@ -12,32 +12,32 @@ const chefsData = [
     id: 1,
     name: "ALICE CAPSEY",
     role: "MANAGER",
-    image: "https://i.ibb.co/XF3qPZc/chef1.png", // Replace with your image URL
+    image: "https://img.freepik.com/premium-photo/chef-with-his-arms-crossed-white-background-colorful-background_1368-10623.jpg", // Replace with your image URL
   },
   {
     id: 2,
     name: "DANNI WYATT",
     role: "FOUNDER",
-    image: "https://i.ibb.co/DkqmGkH/chef2.png", // Replace with your image URL
+    image: "https://images.pexels.com/photos/8629045/pexels-photo-8629045.jpeg?cs=srgb&dl=pexels-kampus-8629045.jpg&fm=jpg", // Replace with your image URL
   },
   {
     id: 3,
     name: "JOE ROOT",
     role: "FINANCE MANAGER",
-    image: "https://i.ibb.co/M9D8H5K/chef3.png", // Replace with your image URL
+    image: "https://images.stockcake.com/public/1/0/b/10bb69d8-97bd-4210-ba09-5cb7546f1c3e/chef-cooking-intensely-stockcake.jpg", // Replace with your image URL
   },
   {
     id: 4,
     name: "HERRY BROOK",
     role: "COOK",
-    image: "https://i.ibb.co/3WqP7h1/chef4.png", // Replace with your image URL
+    image: "https://wallpapers.com/images/hd/gordon-ramsay-culinary-show-k3nf6wcbkydkryus.jpg", // Replace with your image URL
   },
   // Adding extra chefs for slider demonstrations
   {
     id: 5,
     name: "SARAH TAYLOR",
     role: "EXECUTIVE CHEF",
-    image: "https://i.ibb.co/XF3qPZc/chef1.png", // Reuse image for example
+    image: "https://img.magnific.com/free-photo/chef-pointing-front-white-background_1368-2831.jpg?semt=ais_hybrid&w=740&q=80", // Reuse image for example
   },
 ];
 

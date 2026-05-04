@@ -9,6 +9,9 @@ import ShopPage from './Pages/ShopPage'
 import CartDetails from './Pages/CartDetails'
 import ProductDetails from './Pages/ProductDetails'
 import CheckoutPage from './Pages/CheckoutPage'
+import OrderDetails from './Pages/OrderDetails'
+
+
 
 
 const App = () => {
@@ -24,9 +27,10 @@ const App = () => {
         <Route path="/cart" element={<CartDetails/>} />
         <Route path="/product/:id" element={<ProductDetails/>} />
         <Route path="/checkout" element={<CheckoutPage/>} />
+        <Route path="/order-details" element={<OrderDetails/>} />
       </Routes>
     </BrowserRouter>
-  )
-}
+  );
+};
 
 export default App

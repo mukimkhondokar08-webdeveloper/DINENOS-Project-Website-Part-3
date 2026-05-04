@@ -158,8 +158,7 @@ const Navbar = () => {
                             FIND A TABLE
                         </NavLink>
                         <div className="flex items-center gap-4 text-gray-800">
-                            <FaRegUser className="cursor-pointer hover:text-[#cc5500]" size={18} />
-                            <TfiLayoutGrid2 className="cursor-pointer hover:text-[#cc5500]" size={18} />
+                            <FaRegUser className="cursor-pointer hover:text-[#cc5500]" size={18} />                       
                             
                             {/* Mobile Toggle */}
                             <button className="lg:hidden" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>

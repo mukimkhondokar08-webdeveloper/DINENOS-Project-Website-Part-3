@@ -18,7 +18,7 @@ const blogPosts = [
     month: "MAR",
     category: "RICE CURRY",
     title: "Food is the foundation of true happiness",
-    image: "https://images.unsplash.com/photo-1567620905732-2d1ec7bb7445?q=80&w=1000&auto=format&fit=crop",
+    image: "https://media.istockphoto.com/id/499376971/photo/delicious-portion-of-fresh-salmon-fillet-with-aromatic-herbs.jpg?s=612x612&w=0&k=20&c=q39-CbVJ4JGqQs4hjqkhzSNyvy7tlxjvn5NqVFayW0Q=",
     color: "bg-[#FFB400]"
   },
   {
@@ -27,7 +27,7 @@ const blogPosts = [
     month: "FEB",
     category: "DINNER",
     title: "Enjoy an exceptional journey of taste of joy.",
-    image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop",
+    image: "https://thumbs.dreamstime.com/b/delicious-burger-flying-ingredients-isolated-dark-background-food-levitation-concept-high-resolution-image-359311310.jpg",
     color: "bg-[#E65C00]"
   }
 ];
