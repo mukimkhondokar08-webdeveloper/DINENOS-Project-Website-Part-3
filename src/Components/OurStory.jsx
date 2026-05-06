@@ -27,25 +27,31 @@ const OurStory = () => {
     <div className="bg-white overflow-hidden">
       
       {/* --- VIDEO BANNER SECTION --- */}
-      <div className="relative h-[400px] md:h-[500px] flex items-center justify-center">
+      <div className="relative w-full h-[400px] md:h-[500px] flex items-center justify-center">
         <div 
-          className="absolute inset-0 bg-fixed bg-center bg-cover"
-          style={{ backgroundImage: `url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop')` }}
-        >
-          <div className="absolute inset-0 bg-black/40"></div>
+          className="absolute inset-0 bg-fixed bg-center bg-cover bg-[#E65C00]">
+          {/* <div className="absolute inset-0 bg-black/40"></div> */}
         </div>
         
-        <motion.button 
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          className="relative z-10 w-16 h-16 bg-[#E65C00] rounded-full flex items-center justify-center text-white shadow-xl"
-        >
-          <FaPlay className="ml-1" />
-        </motion.button>
+        <div className="relative z-10 w-full flex items-center justify-center px-4">
+          <div className="w-full max-w-4xl aspect-video rounded overflow-hidden shadow-xl">
+            <iframe
+              width="560"
+              height="315"
+              src="https://www.youtube.com/embed/xPPLbEFbCAo?si=gawfZeXfQHxYFQoQ"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="w-full h-full"
+            />
+          </div>
+        </div>
       </div>
 
       {/* --- STATS & QUOTE OVERLAY --- */}
-      <div className="relative -mt-24 px-4 max-w-5xl mx-auto z-20">
+      <div className="relative -mt-24 px-4 max-w-5xl mx-auto z-20 mt-[30px]">
         {/* Orange Stats Bar */}
         <div className="bg-[#E65C00] grid grid-cols-3 md:grid-cols-5 py-8 rounded-t-sm shadow-lg">
           {stats.map((stat, idx) => (

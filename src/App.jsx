@@ -10,6 +10,8 @@ import CartDetails from './Pages/CartDetails'
 import ProductDetails from './Pages/ProductDetails'
 import CheckoutPage from './Pages/CheckoutPage'
 import OrderDetails from './Pages/OrderDetails'
+import RegularFood from './Pages/RegularFood'
+import MainDish from './Pages/MainDish'
 
 
 
@@ -28,6 +30,8 @@ const App = () => {
         <Route path="/product/:id" element={<ProductDetails/>} />
         <Route path="/checkout" element={<CheckoutPage/>} />
         <Route path="/order-details" element={<OrderDetails/>} />
+        <Route path="/regular-food" element={<RegularFood/>} />
+        <Route path="/main-dish" element={<MainDish/>} />
       </Routes>
     </BrowserRouter>
   );

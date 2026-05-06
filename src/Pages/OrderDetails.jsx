@@ -1,10 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FaPrint, FaDownload, FaCheckCircle, FaMapMarkerAlt, FaPhoneAlt } from 'react-icons/fa';
 import { IoReceiptOutline } from 'react-icons/io5';
 
 const OrderSlip = () => {
   const [orderDetails, setOrderDetails] = useState(null)
+  const slipRef = useRef(null)
+
+
 
   useEffect(() => {
     try {
@@ -44,14 +47,14 @@ const OrderSlip = () => {
             <p className="text-gray-500 text-sm">Thank you for your order!</p>
           </div>
           <div className="flex gap-3">
-            <motion.button 
+            {/* <motion.button 
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => window.print()}
               className="flex items-center gap-2 bg-white border border-gray-200 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-gray-700 shadow-sm"
             >
               <FaPrint /> Print Slip
-            </motion.button>
+            </motion.button> */}
             <motion.button 
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -67,6 +70,8 @@ const OrderSlip = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="bg-white shadow-xl overflow-hidden border border-gray-100"
+          id="order-slip"
+          ref={slipRef}
         >
           {/* Brand Header */}
             <div className="bg-black text-white p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">

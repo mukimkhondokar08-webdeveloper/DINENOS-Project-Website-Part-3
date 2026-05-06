@@ -13,8 +13,8 @@ const Navbar = () => {
     const navLinks = [
         { name: 'HOME', href: '#', dropdown: ['Home 1', 'Home 2'] },
         { name: 'PAGES', href: '#', dropdown: ['ABOUT', 'OUR CHEF', 'MEET THE CHEF', 'RESERVATION', 'CONTACT'] },
-        { name: 'MENUS', href: '#', dropdown: ['Menu 1', 'Menu 2'] },
-        { name: 'SHOP', href: '#', dropdown: ['CART', 'CHECKOUT', 'SHOP','MY ACCOUNT'] }, 
+        { name: 'MENUS', href: '#', dropdown: ['MAIN DISHES', 'REGULAR FOOD'] },
+        { name: 'SHOP', href: '#', dropdown: ['CART','SHOP','MY ACCOUNT'] }, 
         { name: 'BLOG', href: '#', dropdown: ['Blog 1', 'Blog 2'] },
     ];
 
@@ -106,6 +106,22 @@ const Navbar = () => {
                                                         <Link
                                                             key={item}
                                                             to="/cheaf"
+                                                            className="block px-6 py-3 text-[11px] font-bold border-b border-gray-800 hover:text-[#cc5500] transition-colors last:border-0"
+                                                        >
+                                                            {item}
+                                                        </Link>
+                                                    ) : item.toUpperCase() === 'MAIN DISHES' ? (
+                                                        <Link
+                                                            key={item}
+                                                            to="/main-dish"
+                                                            className="block px-6 py-3 text-[11px] font-bold border-b border-gray-800 hover:text-[#cc5500] transition-colors last:border-0"
+                                                        >
+                                                            {item}
+                                                        </Link>
+                                                    ) : item.toUpperCase() === 'REGULAR FOOD' ? (
+                                                        <Link
+                                                            key={item}
+                                                            to="/regular-food"
                                                             className="block px-6 py-3 text-[11px] font-bold border-b border-gray-800 hover:text-[#cc5500] transition-colors last:border-0"
                                                         >
                                                             {item}
@@ -229,6 +245,24 @@ const Navbar = () => {
                                                                 <NavLink
                                                                     key={item}
                                                                     to="/cheaf"
+                                                                    onClick={() => setIsMobileMenuOpen(false)}
+                                                                    className="block px-6 py-3 text-[11px] font-bold border-b border-gray-100 hover:text-[#cc5500] transition-colors last:border-0"
+                                                                >
+                                                                    {item}
+                                                                </NavLink>
+                                                            ) : item.toUpperCase() === 'MAIN DISHES' ? (
+                                                                <NavLink
+                                                                    key={item}
+                                                                    to="/main-dish"
+                                                                    onClick={() => setIsMobileMenuOpen(false)}
+                                                                    className="block px-6 py-3 text-[11px] font-bold border-b border-gray-100 hover:text-[#cc5500] transition-colors last:border-0"
+                                                                >
+                                                                    {item}
+                                                                </NavLink>
+                                                            ) : item.toUpperCase() === 'REGULAR FOOD' ? (
+                                                                <NavLink
+                                                                    key={item}
+                                                                    to="/regular-food"
                                                                     onClick={() => setIsMobileMenuOpen(false)}
                                                                     className="block px-6 py-3 text-[11px] font-bold border-b border-gray-100 hover:text-[#cc5500] transition-colors last:border-0"
                                                                 >

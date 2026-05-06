@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiOutlineSearch, HiOutlineHeart, HiOutlineShoppingBag } from 'react-icons/hi';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
 
@@ -17,6 +17,32 @@ const ShopPage = () => {
     { id: 5, name: "Sticky Rice Sushi", price: "$55.00", img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=500" },
     { id: 6, name: "Prawn Red Noodle", price: "$32.00", img: "https://images.unsplash.com/photo-1552611052-33e04de081de?q=80&w=500" },
   ];
+
+  const navigate = useNavigate();
+
+  const parsePrice = (p) => (typeof p === 'number' ? p : parseFloat(String(p).replace(/[^0-9.-]+/g, '')) || 0);
+
+  const handleAddToCart = (item) => {
+    try {
+      const raw = localStorage.getItem('cart') || '[]';
+      let parsed;
+      try { parsed = JSON.parse(raw); } catch (e) { parsed = []; }
+      const cart = Array.isArray(parsed) ? parsed : [];
+      const price = parsePrice(item.price);
+      const existing = cart.find((c) => c.id === item.id);
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, price, img: item.img, quantity: 1 });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      // notify listeners in this window/tab
+      try { window.dispatchEvent(new Event('cart_updated')); } catch(e) {}
+      navigate('/cart');
+    } catch (err) {
+      console.error('Add to cart failed', err);
+    }
+  };
 
   return (
   <>
@@ -74,7 +100,7 @@ const ShopPage = () => {
                 viewport={{ once: true }}
                 className="group flex flex-col items-center"
               >
-                <a href={`/product/${item.id}`} className="relative w-full aspect-square overflow-hidden mb-6 bg-gray-50 shadow-sm block">
+                <Link to={`/product/${item.id}`} state={{ product: item }} className="relative w-full aspect-square overflow-hidden mb-6 bg-gray-50 shadow-sm block">
                   <img 
                     src={item.img} 
                     alt={item.name} 
@@ -83,17 +109,29 @@ const ShopPage = () => {
                   
                   {/* Action Icons Hover Overlay */}
                   <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
-                    {[HiOutlineSearch, HiOutlineShoppingBag, HiOutlineHeart].map((Icon, i) => (
-                      <motion.button 
-                        key={i}
-                        whileHover={{ backgroundColor: '#E65C00', color: '#fff', scale: 1.1 }}
-                        className="w-10 h-10 bg-white text-gray-900 rounded-full flex items-center justify-center shadow-lg transition-colors"
-                      >
-                        <Icon size={20} />
-                      </motion.button>
-                    ))}
+                    <motion.button 
+                      whileHover={{ backgroundColor: '#E65C00', color: '#fff', scale: 1.05 }}
+                      className="w-10 h-10 bg-white text-gray-900 rounded-full flex items-center justify-center shadow-lg transition-colors"
+                    >
+                      <HiOutlineSearch size={20} />
+                    </motion.button>
+
+                    <motion.button 
+                      onClick={() => handleAddToCart(item)}
+                      whileHover={{ backgroundColor: '#E65C00', color: '#fff', scale: 1.05 }}
+                      className="w-10 h-10 bg-white text-gray-900 rounded-full flex items-center justify-center shadow-lg transition-colors"
+                    >
+                      <HiOutlineShoppingBag size={20} />
+                    </motion.button>
+
+                    <motion.button 
+                      whileHover={{ backgroundColor: '#E65C00', color: '#fff', scale: 1.05 }}
+                      className="w-10 h-10 bg-white text-gray-900 rounded-full flex items-center justify-center shadow-lg transition-colors"
+                    >
+                      <HiOutlineHeart size={20} />
+                    </motion.button>
                   </div>
-                </a>
+                </Link>
 
                 <h3 className="text-sm font-bold uppercase tracking-widest text-gray-900 mb-1 group-hover:text-[#E65C00] transition-colors cursor-pointer">
                   {item.name}

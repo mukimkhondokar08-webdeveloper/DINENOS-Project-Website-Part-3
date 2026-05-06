@@ -4,6 +4,8 @@ import { FaCalendarAlt, FaChevronDown } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { calculateSubtotal, calculateTotal, formatPrice } from '../utils/price';
 
 const CheckoutPage = () => {
@@ -22,7 +24,9 @@ const CheckoutPage = () => {
   useEffect(() => {
     try {
       const raw = localStorage.getItem('cart') || '[]';
-      const items = JSON.parse(raw);
+      let parsed;
+      try { parsed = JSON.parse(raw); } catch (e) { parsed = []; }
+      const items = Array.isArray(parsed) ? parsed : [];
       setCart(items.map(i => ({ ...i, price: Number(i.price) || i.price || 0 })));
     } catch (err) {
       setCart([]);
@@ -58,6 +62,7 @@ const CheckoutPage = () => {
     } catch (err) {
       // ignore storage errors
     }
+    toast.success('Order placed successfully')
     navigate('/order-details')
   }
 
@@ -79,6 +84,7 @@ const CheckoutPage = () => {
   return (
     <>
     <Navbar/>
+    <ToastContainer />
     
     
         <div className="w-full bg-white font-sans overflow-hidden">

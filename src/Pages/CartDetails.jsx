@@ -9,15 +9,27 @@ import { calculateSubtotal, calculateTotal, formatPrice } from '../utils/price';
 
 const CartDetails = () => {
   const [cart, setCart] = useState([]);
-
-  useEffect(() => {
+  const loadCart = () => {
     try {
       const raw = localStorage.getItem('cart') || '[]';
-      const items = JSON.parse(raw);
+      let parsed;
+      try { parsed = JSON.parse(raw); } catch (e) { parsed = []; }
+      const items = Array.isArray(parsed) ? parsed : [];
       setCart(items.map(i => ({ ...i, price: Number(i.price) || i.price || 0 })));
     } catch (err) {
       setCart([]);
     }
+  };
+
+  useEffect(() => {
+    loadCart();
+    const onUpdate = () => loadCart();
+    window.addEventListener('cart_updated', onUpdate);
+    window.addEventListener('storage', onUpdate);
+    return () => {
+      window.removeEventListener('cart_updated', onUpdate);
+      window.removeEventListener('storage', onUpdate);
+    };
   }, []);
 
   const navigate = useNavigate();
@@ -29,7 +41,7 @@ const CartDetails = () => {
     <>
     <Navbar/>
     
-        <div className="w-full bg-white font-sans overflow-hidden">
+      <div className="w-full bg-white font-sans overflow-hidden">
       
       {/* --- HERO SECTION --- */}
       <section className="relative h-[350px] md:h-[450px] flex flex-col items-center justify-center text-white text-center px-4">
@@ -87,6 +99,7 @@ const CartDetails = () => {
                       const newCart = cart.filter(c => c.id !== item.id);
                       setCart(newCart);
                       localStorage.setItem('cart', JSON.stringify(newCart));
+                      try { window.dispatchEvent(new Event('cart_updated')); } catch(e) {}
                     }}>
                       <IoCloseOutline size={22} />
                     </button>
@@ -110,12 +123,14 @@ const CartDetails = () => {
                         const newCart = cart.map(c => c.id === item.id ? { ...c, quantity: Math.max(1, (c.quantity || 1) - 1) } : c);
                         setCart(newCart);
                         localStorage.setItem('cart', JSON.stringify(newCart));
+                        try { window.dispatchEvent(new Event('cart_updated')); } catch(e) {}
                       }} className="px-3 py-1 hover:bg-gray-50">-</button>
                       <span className="px-3 py-1 text-[11px] font-bold border-x border-gray-100 min-w-[40px] flex items-center justify-center">{item.quantity || 1}</span>
                       <button onClick={() => {
                         const newCart = cart.map(c => c.id === item.id ? { ...c, quantity: (c.quantity || 1) + 1 } : c);
                         setCart(newCart);
                         localStorage.setItem('cart', JSON.stringify(newCart));
+                        try { window.dispatchEvent(new Event('cart_updated')); } catch(e) {}
                       }} className="px-3 py-1 hover:bg-gray-50">+</button>
                     </div>
                   </div>

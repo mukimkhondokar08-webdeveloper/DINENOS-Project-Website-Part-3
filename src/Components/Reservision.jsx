@@ -1,8 +1,65 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaUserFriends, FaCalendarAlt, FaClock } from 'react-icons/fa';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const ReservationPage = () => {
+  const [guest, setGuest] = useState('');
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState('');
+  const [phone, setPhone] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState({ guest: false, date: false, time: false, phone: false });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+    setSubmitting(true);
+    toast.info('Sending reservation...');
+    try {
+      // Attempt to send SMS via backend endpoint. Implement /api/send-sms server-side.
+      const res = await fetch('/api/send-sms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ guest, date, time, phone }),
+      });
+      if (res.ok) {
+        toast.success('Reservation booked and SMS sent!');
+      } else {
+        toast.success('Reservation booked. SMS could not be sent.');
+      }
+    } catch (err) {
+      console.error('SMS send error:', err);
+      toast.success('Reservation booked. SMS request failed.');
+    } finally {
+      setSubmitting(false);
+    }
+
+    // Clear form
+    setGuest('');
+    setDate('');
+    setTime('');
+    setPhone('');
+  };
+
+  const validateForm = () => {
+    const newErrors = { guest: false, date: false, time: false, phone: false };
+    let ok = true;
+
+    if (!guest) { newErrors.guest = true; ok = false; }
+    if (!date) { newErrors.date = true; ok = false; }
+    if (!time) { newErrors.time = true; ok = false; }
+    const phoneRegex = /^\+?[0-9]{7,15}$/;
+    if (!phone || !phoneRegex.test(phone)) { newErrors.phone = true; ok = false; }
+
+    setErrors(newErrors);
+    if (!ok) {
+      toast.warn('Please complete required fields before booking.');
+    }
+    return ok;
+  };
+
   return (
     <div className="min-h-screen w-full flex flex-col lg:flex-row font-sans">
       
@@ -60,7 +117,7 @@ const ReservationPage = () => {
         </motion.p>
 
         {/* Booking Form */}
-        <form className="space-y-8">
+        <form className="space-y-8" onSubmit={handleSubmit}>
           
           {/* Guests Input */}
           <div className="space-y-3">
@@ -69,7 +126,11 @@ const ReservationPage = () => {
             </label>
             <div className="relative group">
               <FaUserFriends className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-[#E65C00] transition-colors" />
-              <select className="w-full bg-transparent border-b border-gray-800 py-3 pl-8 text-sm outline-none focus:border-[#E65C00] transition-all cursor-pointer appearance-none">
+              <select
+                value={guest}
+                onChange={(e) => setGuest(e.target.value)}
+                className={`w-full bg-transparent border-b ${errors.guest ? 'border-red-500' : 'border-gray-800'} py-3 pl-8 text-sm outline-none focus:border-[#E65C00] transition-all cursor-pointer appearance-none`}
+              >
                 <option className="bg-[#1A1A1A]" value="">Person</option>
                 <option className="bg-[#1A1A1A]" value="1">1 Person</option>
                 <option className="bg-[#1A1A1A]" value="2">2 People</option>
@@ -88,9 +149,11 @@ const ReservationPage = () => {
               <input 
                 type="text" 
                 placeholder="Date" 
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
                 onFocus={(e) => (e.target.type = "date")}
                 onBlur={(e) => (e.target.type = "text")}
-                className="w-full bg-transparent border-b border-gray-800 py-3 pl-8 text-sm outline-none focus:border-[#E65C00] transition-all"
+                className={`w-full bg-transparent border-b ${errors.date ? 'border-red-500' : 'border-gray-800'} py-3 pl-8 text-sm outline-none focus:border-[#E65C00] transition-all`}
               />
             </div>
           </div>
@@ -105,9 +168,27 @@ const ReservationPage = () => {
               <input 
                 type="text" 
                 placeholder="Time" 
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
                 onFocus={(e) => (e.target.type = "time")}
                 onBlur={(e) => (e.target.type = "text")}
-                className="w-full bg-transparent border-b border-gray-800 py-3 pl-8 text-sm outline-none focus:border-[#E65C00] transition-all"
+                className={`w-full bg-transparent border-b ${errors.time ? 'border-red-500' : 'border-gray-800'} py-3 pl-8 text-sm outline-none focus:border-[#E65C00] transition-all`}
+              />
+            </div>
+          </div>
+
+          {/* Phone Input (for SMS) */}
+          <div className="space-y-3">
+            <label className="text-[10px] font-bold tracking-[0.2em] uppercase flex items-center gap-1">
+              Phone Number (for SMS) <span className="text-[#E65C00]">*</span>
+            </label>
+            <div className="relative">
+              <input
+                type="tel"
+                placeholder="e.g. +1234567890"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className={`w-full bg-transparent border-b ${errors.phone ? 'border-red-500' : 'border-gray-800'} py-3 pl-0 text-sm outline-none focus:border-[#E65C00] transition-all`}
               />
             </div>
           </div>
@@ -116,11 +197,14 @@ const ReservationPage = () => {
           <motion.button 
             whileHover={{ scale: 1.02, backgroundColor: '#cc5200' }}
             whileTap={{ scale: 0.98 }}
-            className="w-full bg-[#E65C00] text-white py-4 text-[11px] font-black tracking-[0.3em] uppercase mt-4 transition-colors"
+            type="submit"
+            disabled={submitting}
+            className="w-full bg-[#E65C00] text-white py-4 text-[11px] font-black tracking-[0.3em] uppercase mt-4 transition-colors disabled:opacity-60"
           >
-            Book Reservation
+            {submitting ? 'Booking...' : 'Book Reservation'}
           </motion.button>
         </form>
+        <ToastContainer position="top-right" autoClose={4000} />
       </div>
 
     </div>
